@@ -1,0 +1,52 @@
+[project]
+name = "sc2-replay-intelligence"
+version = "0.1.0"
+description = "End-to-end StarCraft II replay ETL, build clustering, and calibrated win-probability engine."
+readme = "README.md"
+authors = [
+    { name = "bcobos", email = "cobos_91@yahoo.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "zephyrus-sc2-parser>=0.3.8",
+    "pydantic>=2.7.0",
+    "pyarrow>=16.0.0",
+    "duckdb>=1.0.0",
+    "tqdm>=4.66.0",
+    "lightgbm>=4.3.0",
+    "scikit-learn>=1.5.0",
+    "shap>=0.45.0",
+    "llvmlite>=0.42.0",
+    "numba>=0.59.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.2.0",
+    "ruff>=0.5.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+
+# I overwrote the following defaults; 
+# keeping here in case theyre needed
+#[project.scripts]
+#sc2-replay-intelligence = "sc2_replay_intelligence:main"
+
+#[build-system]
+#requires = ["uv_build>=0.13.12,<0.14.0"]
+#build-backend = "uv_build"
